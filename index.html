@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lakehead Research Security Hub</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide icons -->
+    <script type="module" src="https://unpkg.com/lucide-icons"></script>
+    <script src="https://unpkg.com/lucide-icons"></script>
+    <!-- Set Inter font -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        /* Simple focus states for accessibility */
+        [data-accordion-toggle], [data-mobile-menu-toggle] {
+            outline: none;
+        }
+        [data-accordion-toggle]:focus-visible, [data-mobile-menu-toggle]:focus-visible {
+            outline: 2px solid #2563eb; /* blue-600 */
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Title -->
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-xl font-bold text-blue-700">Lakehead Research Security</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex md:items-center md:space-x-6">
+                    <a href="#home" class="text-gray-600 hover:text-blue-700 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium hover:font-semibold transition-all duration-150">Home</a>
+                    <a href="#strac" class="text-gray-600 hover:text-blue-700 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium hover:font-semibold transition-all duration-150">STRAC Policy</a>
+                    <a href="#training" class="text-gray-600 hover:text-blue-700 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium hover:font-semibold transition-all duration-150">Training</a>
+                    <a href="#mitigation" class="text-gray-600 hover:text-blue-700 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium hover:font-semibold transition-all duration-150">Risk Mitigation</a>
+                    <a href="#travel" class="text-gray-600 hover:text-blue-700 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium hover:font-semibold transition-all duration-150">Travel Security</a>
+                    <a href="#ai" class="text-gray-600 hover:text-blue-700 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium hover:font-semibold transition-all duration-150">AI Usage</a>
+                    <a href="#resources" class="text-gray-600 hover:text-blue-700 hover:bg-gray-100 px-3 py-2 rounded-md text-sm font-medium hover:font-semibold transition-all duration-150">Resources</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" data-mobile-menu-toggle type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-500 hover:text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <i data-lucide="menu" id="menu-icon" class="block h-6 w-6"></i>
+                        <i data-lucide="x" id="close-icon" class="hidden h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="text-gray-600 hover:bg-gray-100 hover:text-blue-700 block px-3 py-2 rounded-md text-base font-medium hover:font-semibold transition-all duration-150">Home</a>
+                <a href="#strac" class="text-gray-600 hover:bg-gray-100 hover:text-blue-700 block px-3 py-2 rounded-md text-base font-medium hover:font-semibold transition-all duration-150">STRAC Policy</a>
+                <a href="#training" class="text-gray-600 hover:bg-gray-100 hover:text-blue-700 block px-3 py-2 rounded-md text-base font-medium hover:font-semibold transition-all duration-150">Training</a>
+                <a href="#mitigation" class="text-gray-600 hover:bg-gray-100 hover:text-blue-700 block px-3 py-2 rounded-md text-base font-medium hover:font-semibold transition-all duration-150">Risk Mitigation</a>
+                <a href="#travel" class="text-gray-600 hover:bg-gray-100 hover:text-blue-700 block px-3 py-2 rounded-md text-base font-medium hover:font-semibold transition-all duration-150">Travel Security</a>
+                <a href="#ai" class="text-gray-600 hover:bg-gray-100 hover:text-blue-700 block px-3 py-2 rounded-md text-base font-medium hover:font-semibold transition-all duration-150">AI Usage</a>
+                <a href="#resources" class="text-gray-600 hover:bg-gray-100 hover:text-blue-700 block px-3 py-2 rounded-md text-base font-medium hover:font-semibold transition-all duration-150">Resources</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- Section: Home (What is Research Security?) -->
+        <section id="home" class="mb-16">
+            <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-200">
+                <h1 class="text-4xl font-bold text-blue-700 mb-6">What is Research Security?</h1>
+                <p class="text-lg text-gray-700 mb-4">
+                    Research security protects the integrity of your research from threats that could undermine
+                    Canada's national and economic security. It's about safeguarding your work against theft,
+                    misappropriation, and unauthorized transfer of ideas, research outcomes, and intellectual
+                    property.
+                </p>
+                <p class="text-gray-600 mb-6">This isn't abstract policy talk—it's practical protection for your research environment.</p>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Why it matters -->
+                    <div class="bg-blue-50 p-6 rounded-lg border border-blue-200">
+                        <h3 class="text-xl font-semibold text-blue-800 mb-3">Why It Matters</h3>
+                        <p class="text-gray-700 mb-4">
+                            Canada's research ecosystem thrives on openness, transparency, merit,
+                            academic freedom, and reciprocity. These principles make Canadian research excellent. They
+                            also make it vulnerable.
+                        </p>
+                        <p class="text-gray-700">
+                            Foreign state actors, state-sponsored entities, and other bad actors
+                            actively target Canadian research to gain strategic, military, or economic advantages.
+                        </p>
+                    </div>
+
+                    <!-- What's at stake -->
+                    <div class="bg-red-50 p-6 rounded-lg border border-red-200">
+                        <h3 class="text-xl font-semibold text-red-800 mb-3">What's at Stake?</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li><strong>Your intellectual property:</strong> Research findings, data, and innovations.</li>
+                            <li><strong>National security:</strong> Advanced technologies that could be weaponized.</li>
+                            <li><strong>Economic competitiveness:</strong> Innovations that drive Canadian prosperity.</li>
+                            <li><strong>Your career:</strong> Funding eligibility, reputation, and partnerships.</li>
+                            <li><strong>Public trust:</strong> The credibility of Canadian research as a whole.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Shared Responsibility & Collaboration -->
+                <div class="mt-8">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">A Shared Responsibility</h3>
+                    <p class="text-gray-700 mb-4">
+                        Research security works only when everyone plays their part. Researchers, institutions, federal funding agencies (CIHR, NSERC, SSHRC, CFI), and the
+                        Government of Canada all share responsibility for protecting Canada's research ecosystem.
+                    </p>
+                    <p class="text-gray-700">
+                        Research security doesn't mean shutting down international collaboration. Canada values global partnerships—they're essential for advancing knowledge. But
+                        collaboration requires diligence. You need to know who you're working with, understand the
+                        risks, and take appropriate precautions.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: STRAC Policy -->
+        <section id="strac" class="mb-16">
+            <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-200">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">
+                    <a href="https://science.gc.ca/site/science/en/safeguarding-your-research/guidelines-and-tools-implement-research-security/sensitive-technology-research-and-affiliations-concern/policy-sensitive-technology-research-and-affiliations-concern" target="_blank" rel="noopener noreferrer" class="hover:underline hover:bg-blue-50 rounded-lg px-2 -mx-2 transition-all duration-150">
+                        STRAC Policy
+                        <i data-lucide="external-link" class="inline-block w-5 h-5 ml-1 -mt-1"></i>
+                    </a>
+                </h2>
+                <p class="text-lg text-gray-600 mb-6">Policy on Sensitive Technology Research and Affiliations of Concern</p>
+                
+                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-r-lg mb-6">
+                    <p class="text-yellow-800">
+                        Effective May 1, 2024, this policy affects researchers accessing federal funding from NSERC, CIHR, SSHRC, and CFI.
+                    </p>
+                </div>
+                
+                <p class="text-gray-700 mb-6">
+                    If your research advances any sensitive technology area, you cannot have
+                    active affiliations with—or receive funding from—organizations that pose national security risks.
+                    Period. No exceptions.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- STRA -->
+                    <div class="border border-gray-200 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-blue-700 mb-3">
+                            <a href="https://science.gc.ca/site/science/en/safeguarding-your-research/guidelines-and-tools-implement-research-security/sensitive-technology-research-and-affiliations-concern/sensitive-technology-research-areas" target="_blank" rel="noopener noreferrer" class="hover:underline hover:bg-blue-50 rounded-lg px-2 -mx-2 transition-all duration-150">
+                                Sensitive Technology Research Areas(STRA)
+                                <i data-lucide="external-link" class="inline-block w-4 h-4 ml-1 -mt-1"></i>
+                            </a>
+                        </h3>
+                        <p class="text-gray-700 mb-4">
+                            11 categories of advanced technologies (e.g., AI, quantum computing, genetic engineering, advanced weapons).
+                        </p>
+                        <p class="text-gray-700">
+                            If your research aims to <strong>advance</strong> these technologies—not just use them—STRAC applies to you. Check the
+                            subcategories carefully.
+                        </p>
+                    </div>
+                    <!-- NRO -->
+                    <div class="border border-gray-200 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-red-700 mb-3">
+                            <a href="https://science.gc.ca/site/science/en/safeguarding-your-research/guidelines-and-tools-implement-research-security/sensitive-technology-research-and-affiliations-concern/named-research-organizations" target="_blank" rel="noopener noreferrer" class="hover:underline hover:bg-red-50 rounded-lg px-2 -mx-2 transition-all duration-150">
+                                Named Research Organizations (NRO)
+                                <i data-lucide="external-link" class="inline-block w-4 h-4 ml-1 -mt-1"></i>
+                            </a>
+                        </h3>
+                        <p class="text-gray-700 mb-4">
+                            103+ foreign institutions connected to military,
+                            defence, or state security entities.
+                        </p>
+                        <p class="text-gray-700">
+                            If you're affiliated with any organization on this list while
+                            working on sensitive technology research, your federal grant application gets denied.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-gray-100 p-6 rounded-lg">
+                    <h4 class="text-xl font-semibold text-gray-800 mb-3">Your Responsibility</h4>
+                    <p class="text-gray-700">
+                        Before applying for federal funding, you must review both lists. If your
+                        research advances a STRA, all named researchers on your grant must attest they have no NRO
+                        affiliations. Past affiliations don't count—only current ones matter. If you hold an NRO affiliation,
+                        you must sever it before applying.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Training -->
+        <section id="training" class="mb-16">
+            <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-200">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Research Security Training & Workshops</h2>
+                
+                <div class="mb-8 p-6 bg-blue-50 rounded-lg border border-blue-200">
+                    <h3 class="text-2xl font-semibold text-blue-800 mb-3">Safeguarding Science</h3>
+                    <p class="text-gray-700 mb-4">
+                        To raise awareness of research security issues, Public Safety's Research Security
+                        Centre offers Safeguarding Science, a 90-minute workshop. It focuses on best practices,
+                        risk mitigation, and understanding sensitive dual-use technology.
+                    </p>
+                    <p class="text-gray-700">
+                        <strong>Who Should Attend:</strong> Researchers, research staff (technicians,
+                        postdocs, students), research security professionals,
+                        administrators, IT staff, and senior management.
+                    </p>
+                </div>
+
+                <!-- Accordion for Modules -->
+                <div class="space-y-4" id="training-accordion">
+                    
+                    <!-- Module 1 -->
+                    <div>
+                        <h3 id="module-1-header">
+                            <button type="button" data-accordion-toggle="module-1-body"
+                                class="flex items-center justify-between w-full p-5 font-medium text-left text-gray-700 bg-gray-100 border border-gray-200 rounded-lg hover:bg-gray-200 transition-colors"
+                                aria-expanded="true" aria-controls="module-1-body">
+                                <span>Module 1: Safeguarding Science: Raising Awareness</span>
+                                <i data-lucide="chevron-down" class="w-5 h-5 shrink-0 transition-transform transform rotate-0"></i>
+                            </button>
+                        </h3>
+                        <div id="module-1-body" class="p-5 border border-t-0 border-gray-200 rounded-b-lg" aria-labelledby="module-1-header">
+                            <p class="text-gray-600 mb-4">The purpose of this workshop is to raise awareness within
+                                Canada's scientific and academic communities about research security-related issues.
+                                It explains the potential for misuse of dual-use
+                                research, technology and materials, along with possible risk indicators and mitigation
+                                tools to protect Canadian research assets.</p>
+                            <a href="https://events.teams.microsoft.com/event/41a4369e-94c0-48b1-8e83-92f152a7d83f@2d28dd40-a4f2-4317-a351-bc709c183c85" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-blue-600 text-white font-medium px-4 py-2 rounded-lg hover:bg-blue-700 transition-all text-sm">
+                                Sign Up (Sept 25, 1:00pm - 2:30pm EDT)
+                                <i data-lucide="external-link" class="inline-block w-4 h-4 ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Module 2 -->
+                    <div>
+                        <h3 id="module-2-header">
+                            <button type="button" data-accordion-toggle="module-2-body"
+                                class="flex items-center justify-between w-full p-5 font-medium text-left text-gray-700 bg-gray-100 border border-gray-200 rounded-lg hover:bg-gray-200 transition-colors"
+                                aria-expanded="false" aria-controls="module-2-body">
+                                <span>Module 2: Dual-Use Technologies: Know Your Research</span>
+                                <i data-lucide="chevron-down" class="w-5 h-5 shrink-0 transition-transform transform -rotate-180"></i>
+                            </button>
+                        </h3>
+                        <div id="module-2-body" class="hidden p-5 border border-t-0 border-gray-200 rounded-b-lg" aria-labelledby="module-2-header">
+                            <p class="text-gray-600 mb-4">This module elaborates on dual-use technologies and research with specific examples,
+                                highlighting their complex nature and ways to
+                                recognize their sensitivities. The outcome will enhance understanding of
+                                the dual-use nature of any research, whether in STEM or social sciences.</p>
+                            <a href="https://events.teams.microsoft.com/event/d74104ae-b5f7-48e3-9284-ec921893d050@2d28dd40-a4f2-4317-a351-bc709c183c85" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-blue-600 text-white font-medium px-4 py-2 rounded-lg hover:bg-blue-700 transition-all text-sm">
+                                Sign Up (Oct 22, 1:00pm - 2:00pm EDT)
+                                <i data-lucide="external-link" class="inline-block w-4 h-4 ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Module 3 -->
+                    <div>
+                        <h3 id="module-3-header">
+                            <button type="button" data-accordion-toggle="module-3-body"
+                                class="flex items-center justify-between w-full p-5 font-medium text-left text-gray-700 bg-gray-100 border border-gray-200 rounded-lg hover:bg-gray-200 transition-colors"
+                                aria-expanded="false" aria-controls="module-3-body">
+                                <span>Module 3: Demystifying the International Student Immigration Process</span>
+                                <i data-lucide="chevron-down" class="w-5 h-5 shrink-0 transition-transform transform -rotate-180"></i>
+                            </button>
+                        </h3>
+                        <div id="module-3-body" class="hidden p-5 border border-t-0 border-gray-200 rounded-b-lg" aria-labelledby="module-3-header">
+                            <p class="text-gray-600 mb-4">This presentation provides insight on the immigration process for
+                                international students and explains how prospective applicants are security screened
+                                for admissibility. It will provide an overview on immigration forms,
+                                documents, and requirements for a study permit.</p>
+                            <a href="https://events.teams.microsoft.com/event/3a838643-f9fc-46f6-8bda-03bde77d6c8e@2d28dd40-a4f2-4317-a351-bc709c183c85" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-blue-600 text-white font-medium px-4 py-2 rounded-lg hover:bg-blue-700 transition-all text-sm">
+                                Sign Up (Dec 10, 1:00pm - 2:00pm EST)
+                                <i data-lucide="external-link" class="inline-block w-4 h-4 ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Module 4 -->
+                    <div>
+                        <h3 id="module-4-header">
+                            <button type="button" data-accordion-toggle="module-4-body"
+                                class="flex items-center justify-between w-full p-5 font-medium text-left text-gray-700 bg-gray-100 border border-gray-200 rounded-lg hover:bg-gray-200 transition-colors"
+                                aria-expanded="false" aria-controls="module-4-body">
+                                <span>Module 4: Know before you Export: Canada's Export and Brokering Controls</span>
+                                <i data-lucide="chevron-down" class="w-5 h-5 shrink-0 transition-transform transform -rotate-180"></i>
+                            </button>
+                        </h3>
+                        <div id="module-4-body" class="hidden p-5 border border-t-0 border-gray-200 rounded-b-lg" aria-labelledby="module-4-header">
+                            <p class="text-gray-600 mb-4">Aims to increase knowledge about Canada's export controls regime,
+                                what is controlled and why; explain how research institutions and academia may be
+                                subject to export controls; and show how to apply for an export permit.</p>
+                            <!-- No date provided in document for this module -->
+                        </div>
+                    </div>
+
+                    <!-- Module 5 -->
+                    <div>
+                        <h3 id="module-5-header">
+                            <button type="button" data-accordion-toggle="module-5-body"
+                                class="flex items-center justify-between w-full p-5 font-medium text-left text-gray-700 bg-gray-100 border border-gray-200 rounded-lg hover:bg-gray-200 transition-colors"
+                                aria-expanded="false" aria-controls="module-5-body">
+                                <span>Module 5: Sanctions 101 | Global Affairs Canada</span>
+                                <i data-lucide="chevron-down" class="w-5 h-5 shrink-0 transition-transform transform -rotate-180"></i>
+                            </button>
+                        </h3>
+                        <div id="module-5-body" class="hidden p-5 border border-t-0 border-gray-200 rounded-b-lg" aria-labelledby="module-5-header">
+                            <p class="text-gray-600 mb-4">Provides an overview of Canada's current sanctions measures, best
+                                practices on how to conduct due diligence to verify sanctions, and information on how to
+                                apply for a permit. Sanctions have implications for
+                                research collaborations and funding opportunities.</p>
+                            <a href="https://events.teams.microsoft.com/event/913e28b4-7869-47a0-8974-1f815858dfdd@2d28dd40-a4f2-4317-a351-bc709c183c85" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-blue-600 text-white font-medium px-4 py-2 rounded-lg hover:bg-blue-700 transition-all text-sm">
+                                Sign Up (Dec 3, 1:00pm - 2:00pm EST)
+                                <i data-lucide="external-link" class="inline-block w-4 h-4 ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Module 6 -->
+                    <div>
+                        <h3 id="module-6-header">
+                            <button type="button" data-accordion-toggle="module-6-body"
+                                class="flex items-center justify-between w-full p-5 font-medium text-left text-gray-700 bg-gray-100 border border-gray-200 rounded-lg hover:bg-gray-200 transition-colors"
+                                aria-expanded="false" aria-controls="module-6-body">
+                                <span>Module 6: Travelling Safely: Protecting Your Research While Travelling Abroad</span>
+                                <i data-lucide="chevron-down" class="w-5 h-5 shrink-0 transition-transform transform -rotate-180"></i>
+                            </button>
+                        </h3>
+                        <div id="module-6-body" class="hidden p-5 border border-t-0 border-gray-200 rounded-b-lg" aria-labelledby="module-6-header">
+                            <p class="text-gray-600 mb-4">Provides a global overview of the threat environment when travelling, a
+                                summary of techniques used by foreign governments to gain advantage of your
+                                research, and best practices to follow before, during, and after your trip.</p>
+                            <div class="flex flex-wrap gap-4">
+                                <a href="https://events.teams.microsoft.com/event/08515f5c-65d6-4502-b5cc-3e89cb24b9d9@2d28dd40-a4f2-4317-a351-bc709c183c85" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-blue-600 text-white font-medium px-4 py-2 rounded-lg hover:bg-blue-700 transition-all text-sm">
+                                    Sign Up (Sept 4, 1:00pm - 2:15pm EDT)
+                                    <i data-lucide="external-link" class="inline-block w-4 h-4 ml-2"></i>
+                                </a>
+                                <a href="https://events.teams.microsoft.com/event/9d96156d-30cb-45eb-a7e9-4f702552ad0c@2d28dd40-a4f2-4317-a351-bc709c183c85" target="_blank" rel="noopener noreferrer" class="inline-flex items-center bg-blue-600 text-white font-medium px-4 py-2 rounded-lg hover:bg-blue-700 transition-all text-sm">
+                                    Sign Up (Oct 8, 1:00pm - 2:15pm EDT)
+                                    <i data-lucide="external-link" class="inline-block w-4 h-4 ml-2"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Module 7 -->
+                    <div>
+                        <h3 id="module-7-header">
+                            <button type="button" data-accordion-toggle="module-7-body"
+                                class="flex items-center justify-between w-full p-5 font-medium text-left text-gray-700 bg-gray-100 border border-gray-200 rounded-lg hover:bg-gray-200 transition-colors"
+                                aria-expanded="false" aria-controls="module-7-body">
+                                <span>Module 7: Conducting Open-Source Due-Diligence</span>
+                                <i data-lucide="chevron-down" class="w-5 h-5 shrink-0 transition-transform transform -rotate-180"></i>
+                            </button>
+                        </h3>
+                        <div id="module-7-body" class="hidden p-5 border border-t-0 border-gray-200 rounded-b-lg" aria-labelledby="module-7-header">
+                            <p class="text-gray-600 mb-4">Provides an overview of open-source due-diligence techniques for
+                                researchers to use when evaluating the risks related to their potential partners.
+                                This will enhance researchers' ability to find relevant information
+                                using open-source methods.</p>
+                            <a href="https://events.teams.microsoft.com/event/376d77e1-84e4-4720-9612-1f9a6a431a4e@2d28dd40-a4f2-4317-a351-bc709c183c85" target="_blank" " rel="noopener noreferrer" class="inline-flex items-center bg-blue-600 text-white font-medium px-4 py-2 rounded-lg hover:bg-blue-700 transition-all text-sm">
+                                Sign Up (Oct 1, 1:00pm - 2:00pm EDT)
+                                <i data-lucide="external-link" class="inline-block w-4 h-4 ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Risk Mitigation -->
+        <section id="mitigation" class="mb-16">
+            <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-200">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Risk Mitigation: Protecting Your Research</h2>
+                <p class="text-lg text-gray-700 mb-6">
+                    Risk mitigation is the systematic process of identifying threats
+                    to your research and implementing practical measures to address them. Strong risk mitigation
+                    protects your work, maintains your funding eligibility, and demonstrates due diligence.
+                </p>
+
+                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-r-lg mb-6">
+                    <p class="text-yellow-800">
+                        <strong>Why it matters:</strong> Weak or absent mitigation strategies can result in rejected applications, withheld funding, or
+                        terminated grants. High-risk partnerships with insufficient mitigation simply won't get funded.
+                    </p>
+                </div>
+                
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">How to Build Effective Risk Mitigation</h3>
+                <ul class="space-y-4 mb-8">
+                    <li class="flex items-start">
+                        <i data-lucide="clock-3" class="w-6 h-6 text-blue-600 mr-3 flex-shrink-0 mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold text-lg">Start Early</h4>
+                            <p class="text-gray-600">Conduct risk assessments at the beginning of partnership discussions, not when
+                                you're ready to submit your funding application.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <i data-lucide="search" class="w-6 h-6 text-blue-600 mr-3 flex-shrink-0 mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold text-lg">Conduct Open-Source Due Diligence</h4>
+                            <p class="text-gray-600">Research your potential partners thoroughly. Check their
+                                affiliations, funding sources, and connections to military, defence, or state security entities.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <i data-lucide="users" class="w-6 h-6 text-blue-600 mr-3 flex-shrink-0 mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold text-lg">Validate Through Direct Consultation</h4>
+                            <p class="text-gray-600">Talk directly with your
+                                potential partners about their affiliations, funding sources, and motivations. Transparency is key.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <i data-lucide="target" class="w-6 h-6 text-blue-600 mr-3 flex-shrink-0 mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold text-lg">Assess Alignment</h4>
+                            <p class="text-gray-600">Determine whether your partner's motivations align with yours. Consider how the research
+                                results will be used and if that use aligns with Canadian interests and values.</p>
+                        </div>
+                    </li>
+                </ul>
+
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Key Areas Your Plan Should Address</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>Research team composition</li>
+                        <li>Cybersecurity and data management</li>
+                        <li>Agreement on research outcomes</li>
+                        <li>Physical security</li>
+                        <li>Monitoring and reporting</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Travel Security -->
+        <section id="travel" class="mb-16">
+            <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-200">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Travel Security Guidelines</h2>
+                <p class="text-lg text-gray-700 mb-6">
+                    When travelling internationally, you face unique security challenges. Proactive
+                    preparation and vigilant practices are required to protect your research data, personal information, and university systems.
+                </p>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Before You Travel -->
+                    <div class="border border-gray-200 p-6 rounded-lg">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">Before You Travel</h3>
+                        <ul class="list-disc list-inside space-y-3 text-gray-700">
+                            <li><strong>Assess Your Risk:</strong> Book a Travel Security Consultation.</li>
+                            <li><strong>Check Advisories:</strong> Consult Government of Canada's official travel advisory.</li>
+                            <li><strong>Register Your Trip:</strong> Use the Registration of Canadians Abroad service.</li>
+                            <li><strong>Prepare Devices:</strong> Use a "clean" device if possible. Update OS and all apps.</li>
+                            <li><strong>Encrypt Devices:</strong> Enable full-disk encryption (e.g., BitLocker, FileVault).</li>
+                            <li><strong>Secure Data:</strong> Back up essential data and wipe it from your travel device.</li>
+                            <li><strong>Use Temporary Passwords:</strong> Change passwords for your trip.</li>
+                            <li><strong>Enable MFA:</strong> Activate Multi-Factor Authentication on your Lakehead account.</li>
+                            <li><strong>Install & Test VPN:</strong> Install and test the Lakehead University FortiClient VPN.</li>
+                        </ul>
+                    </div>
+
+                    <!-- While You Travel -->
+                    <div class="border border-gray-200 p-6 rounded-lg">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">While You Travel</h3>
+                        <ul class="list-disc list-inside space-y-3 text-gray-700">
+                            <li><strong>At the Border:</strong> Power down devices. If searched, assume the device is compromised.</li>
+                            <li><strong>Avoid Public Wi-Fi:</strong> Do not use public Wi-Fi for sensitive activities.</li>
+                            <li><strong>Use Secure Alternatives:</strong> Use your phone's cellular data as a hotspot or the Lakehead VPN.</li>
+                            <li><strong>Maintain Control:</strong> Keep devices with you at all times.</li>
+                            <li><strong>Avoid Public Computers:</strong> Do not use hotel or internet cafe computers.</li>
+                            <li><strong>Beware of USBs:</strong> Never plug in an unknown USB. Avoid public charging stations.</li>
+                            <li><strong>Be Discreet:</strong> Avoid discussing sensitive research details in public.</li>
+                        </ul>
+                    </div>
+
+                    <!-- After You Return -->
+                    <div class="border border-gray-200 p-6 rounded-lg">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">After You Return</h3>
+                        <ul class="list-disc list-inside space-y-3 text-gray-700">
+                            <li><strong>Change All Passwords:</strong> Immediately change passwords for every account and device used.</li>
+                            <li><strong>Scan Your Devices:</strong> Run a full anti-malware scan before connecting to campus/home networks.</li>
+                            <li><strong>Wipe Loaner Devices:</strong> Securely wipe any temporary devices.</li>
+                            <li><strong>Monitor and Report:</strong> Watch financial statements and report any security incidents.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Travel Advisory Example -->
+                <div class="mt-10 bg-gray-100 p-6 rounded-lg">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Travel Advisory Example: Beijing, China</h3>
+                    <div class="flex items-center text-lg font-medium bg-yellow-100 text-yellow-800 p-3 rounded-md mb-4">
+                        <i data-lucide="alert-triangle" class="w-6 h-6 mr-3 flex-shrink-0"></i>
+                        Risk Level: Exercise a High Degree of Caution
+                    </div>
+                    <p class="text-gray-700 mb-4">
+                        This is an example based on the July 2, 2025 advisory. Always check the latest official Government of Canada travel advice.
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="text-lg font-semibold text-gray-800 mb-2">Legal and Regulatory</h4>
+                            <p class="text-gray-700">Risk of arbitrary enforcement of local laws. Do not bring materials critical of the government. Use only your Canadian passport if you are a dual citizen.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-semibold text-gray-800 mb-2">Technology and Data Security</h4>
+                            <p class="text-gray-700">Assume all devices and communications may be monitored. Western apps (Google, WhatsApp) are blocked. Avoid public Wi-Fi and do not transmit sensitive data.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-semibold text-gray-800 mb-2">Health and Environment</h4>
+                            <p class="text-gray-700">Air quality can be poor; carry N95 masks. Drink bottled water.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-semibold text-gray-800 mb-2">Transportation</h4>
+                            <p class="text-gray-700">Public transport is safe and efficient. Use official taxis or ride-hailing apps like Didi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: AI Usage -->
+        <section id="ai" class="mb-16">
+            <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-200">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Artificial Intelligence (AI) Usage</h2>
+                <p class="text-lg text-gray-700 mb-6">
+                    Large Language Models (LLMs) like ChatGPT, Gemini, and Claude are powerful tools, but they come with security risks. Many software tools (Grammarly, Microsoft Office) now include AI features that may collect your data.
+                </p>
+
+                <!-- Safe Option -->
+                <div class="mb-8 bg-green-50 border-l-4 border-green-500 p-6 rounded-r-lg">
+                    <h3 class="text-2xl font-semibold text-green-800 mb-3">Your Safe Option: Lakehead's Google Gemini</h3>
+                    <ul class="list-disc list-inside text-green-700 space-y-2">
+                        <li>Access through your Lakehead Google account.</li>
+                        <li><strong>Your data is NOT used for AI training.</strong></li>
+                        <li>Enhanced privacy protections for education.</li>
+                        <li>Free with your institutional account and supported by Lakehead TSC.</li>
+                    </ul>
+                </div>
+                
+                <!-- Security Alert -->
+                <div class="mb-8 bg-red-50 border-l-4 border-red-500 p-6 rounded-r-lg">
+                    <h3 class="text-2xl font-semibold text-red-800 mb-3">Security Alert: Avoid DeepSeek</h3>
+                    <p class="text-red-700">
+                        <strong>Do NOT use DeepSeek.</strong> Canadian security agencies have identified significant privacy and
+                        security risks for Canadian users, including data collection practices that may violate
+                        Canadian privacy standards and potential foreign government access.
+                    </p>
+                </div>
+
+                <!-- AI Usage Guidelines -->
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">AI Usage Guidelines</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Safe to Use -->
+                    <div>
+                        <h4 class="text-xl font-semibold text-green-700 mb-3">✅ Safe for Lakehead Gemini</h4>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li>Published research summaries and explanations</li>
+                            <li>Writing assistance (grammar, structure, clarity)</li>
+                            <li>Understanding complex concepts or methods</li>
+                            <li>Programming help with generic examples</li>
+                            <li>Grant proposal drafts (with disclosure)</li>
+                        </ul>
+                    </div>
+                    <!-- Never Use -->
+                    <div>
+                        <h4 class="text-xl font-semibold text-red-700 mb-3">❌ Never Use Any AI For</h4>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li>Confidential research data or participant information</li>
+                            <li>Export-controlled or sensitive research materials</li>
+                            <li>Proprietary collaboration data</li>
+                            <li>Personal information about students or colleagues</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Disclosure -->
+                <div class="mt-8 bg-gray-100 p-6 rounded-lg">
+                    <h4 class="text-xl font-semibold text-gray-800 mb-3">Disclosure Requirements</h4>
+                    <p class="text-gray-700 mb-4">
+                        <strong>Always disclose when:</strong> AI helped write publications, grants, or reports;
+                        AI assisted with data analysis; or AI contributed to student work beyond basic grammar.
+                    </p>
+                    <p class="text-gray-600 italic bg-white p-3 rounded-md border border-gray-300">
+                        <strong>Sample Disclosure:</strong> "This work used AI assistance (Google Gemini) for [literature review/writing
+                        enhancement/data interpretation]. All outputs were verified by the authors."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Resources -->
+        <section id="resources" class="mb-16">
+            <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-200">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Additional Resources & Best Practices</h2>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Research Websites -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">Research Websites</h3>
+                        <p class="text-gray-700 mb-4">
+                            Creating a research website increases your impact, connects you with collaborators, and attracts students.
+                        </p>
+                        <h4 class="text-lg font-semibold text-blue-700 mb-2">Your Options (University Platforms)</h4>
+                        <ul class="list-disc list-inside text-gray-700 mb-4">
+                            <li>Access university-approved content management systems.</li>
+                            <li>Complete WDS training to learn the platform.</li>
+                            <li>Create and maintain your own content.</li>
+                            <li>Meet university accessibility and security standards.</li>
+                        </ul>
+
+                        <h4 class="text-lg font-semibold text-red-700 mb-2">Why Avoid Third-Party Platforms?</h4>
+                        <p class="text-gray-700 mb-2"><strong>Don't use:</strong> Wix, Weebly, personal WordPress, etc.</p>
+                        <ul class="list-disc list-inside text-gray-700">
+                            <li><strong>Security risks:</strong> Affects university security ratings.</li>
+                            <li><strong>Compliance issues:</strong> May not meet accessibility requirements (AODA).</li>
+                            <li><strong>Abandonment:</strong> Sites remain active after projects end, creating ongoing risks.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Survey Best Practices -->
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">Survey Best Practices (Avoiding Bots)</h3>
+                        <p class="text-gray-700 mb-4">
+                            Protect your data quality by planning ahead to filter bots and fraudulent responses.
+                        </p>
+                        <h4 class="text-lg font-semibold text-gray-800 mb-2">Layer 1: Proactive Planning</h4>
+                        <ul class="list-disc list-inside text-gray-700 mb-4">
+                            <li><strong>Soft Launch:</strong> Release to a small, controlled group first.</li>
+                            <li><strong>Daily Monitor:</strong> Check incoming responses daily, especially in the first week.</li>
+                            <li><strong>State Intentions:</strong> Include a warning that responses are monitored for fraud.</li>
+                            <li><strong>Unique Links:</strong> Send unique, single-use links instead of one public link.</li>
+                        </ul>
+
+                        <h4 class="text-lg font-semibold text-gray-800 mb-2">Layer 2: Smart Survey Design</h4>
+                        <ul class="list-disc list-inside text-gray-700 mb-4">
+                            <li><strong>CAPTCHA:</strong> Use an "I'm not a robot" check at the start.</li>
+                            <li><strong>Honeypot Trap:</strong> Create a hidden text field. If it's filled out, it's a bot.</li>
+                        </ul>
+
+                        <h4 class="text-lg font-semibold text-gray-800 mb-2">Layer 3: Post-Collection Data Review</h4>
+                        <ul class="list-disc list-inside text-gray-700">
+                            <li><strong>Impossible Speed:</strong> Flag responses completed inhumanly fast.</li>
+                            <li><strong>Suspicious Origins:</strong> Look for many responses from one IP address.</li>
+                            <li><strong>Gibberish & Patterns:</strong> Disqualify nonsensical answers or "straight-lining".</li>
+                            <li><strong>Delay Payouts:</strong> A powerful deterrent for fraudsters.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- JavaScript for Mobile Menu and Accordion -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Lucide Icons ---
+            // This is a failsafe. If the script module doesn't load,
+            // this will attempt to render them.
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+
+            // --- Mobile Menu Toggle ---
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const closeIcon = document.getElementById('close-icon');
+
+            if (menuButton) {
+                menuButton.addEventListener('click', () => {
+                    const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+                    menuButton.setAttribute('aria-expanded', !isExpanded);
+                    mobileMenu.classList.toggle('hidden');
+                    menuIcon.classList.toggle('hidden');
+                    closeIcon.classList.toggle('hidden');
+                });
+            }
+
+            // Close mobile menu when a link is clicked
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    menuButton.setAttribute('aria-expanded', 'false');
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.classList.remove('hidden');
+                    closeIcon.classList.add('hidden');
+                });
+            });
+
+            // --- Accordion Toggle ---
+            const accordion = document.getElementById('training-accordion');
+            if (accordion) {
+                const toggles = accordion.querySelectorAll('[data-accordion-toggle]');
+                
+                toggles.forEach(toggle => {
+                    toggle.addEventListener('click', () => { // <-- Fix: Removed typo '_'
+                        const targetId = toggle.getAttribute('data-accordion-toggle');
+                        const targetBody = document.getElementById(targetId);
+                        const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+                        const icon = toggle.querySelector('[data-lucide="chevron-down"]');
+                        
+                        toggle.setAttribute('aria-expanded', !isExpanded);
+                        targetBody.classList.toggle('hidden');
+                        
+                        if (icon) {
+                            icon.classList.toggle('rotate-0', isExpanded);
+                            icon.classList.toggle('-rotate-180', !isExpanded);
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
